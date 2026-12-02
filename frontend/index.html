@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f8">
+  <meta name="description" content="GoofyDrive — a simple shared cloud drive, stored on your own computer.">
+  <title>GoofyDrive — your shared space</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/" aria-label="GoofyDrive home">
+        <img src="/static/logo.svg" alt="" class="brand-mark">
+        <span>Goofy<span class="brand-light">Drive</span></span>
+      </a>
+      <button class="primary-button sidebar-upload" id="uploadButton"><span class="plus">+</span> Upload files</button>
+      <input id="fileInput" type="file" multiple hidden>
+      <nav class="nav-group" aria-label="Drive navigation">
+        <button class="nav-item active" data-view="drive"><span class="nav-icon">▦</span> My Drive</button>
+        <button class="nav-item" data-view="recent"><span class="nav-icon">◷</span> Recent</button>
+        <button class="nav-item" data-view="starred"><span class="nav-icon">☆</span> Starred</button>
+        <button class="nav-item" data-view="trash"><span class="nav-icon">⌑</span> Trash</button>
+        <button class="nav-item" data-view="storage"><span class="nav-icon">◉</span> Storage</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="storage-label"><span>Storage</span><strong id="storagePercent">—</strong></div>
+        <div class="storage-track"><span id="storageBar"></span></div>
+        <p id="storageCaption">Checking this computer…</p>
+        <button class="nav-item theme-button" id="themeToggle"><span class="nav-icon">◐</span> Toggle theme</button>
+        <div class="public-badge"><span></span> Public shared drive</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="search-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search in GoofyDrive" autocomplete="off"><kbd>⌘ K</kbd></div>
+        <div class="top-actions">
+          <button class="icon-button" id="topUpload" title="Upload files" aria-label="Upload files">↑</button>
+          <button class="icon-button" id="newFolderButton" title="New folder" aria-label="New folder">＋</button>
+          <span class="top-divider"></span>
+          <div class="avatar" title="Shared by everyone">G</div>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="heading-row">
+          <div>
+            <div class="breadcrumbs" id="breadcrumbs"></div>
+            <h1 id="pageTitle">My Drive</h1>
+            <p class="page-subtitle" id="pageSubtitle">A home for everything you share.</p>
+          </div>
+          <div class="view-actions">
+            <label class="sort-control">Sort by
+              <select id="sortSelect" aria-label="Sort items">
+                <option value="name">Name</option><option value="date">Last modified</option><option value="size">File size</option>
+              </select>
+            </label>
+            <div class="view-toggle" aria-label="Display mode">
+              <button class="selected" data-layout="grid" title="Grid view" aria-label="Grid view">▦</button>
+              <button data-layout="list" title="List view" aria-label="List view">☷</button>
+            </div>
+          </div>
+        </div>
+        <div class="upload-drop" id="dropZone">
+          <div class="upload-drop-icon">↑</div><div><strong>Drop files to add them to GoofyDrive</strong><span>Files are saved on the computer running this server</span></div>
+        </div>
+        <div class="upload-panel hidden" id="uploadPanel">
+          <div class="upload-panel-title"><strong>Uploads</strong><button class="quiet-button" id="closeUploads">×</button></div>
+          <div id="uploadList"></div>
+        </div>
+        <div class="selection-toolbar hidden" id="selectionToolbar"></div>
+        <div class="items-heading" id="itemsHeading"><span id="itemCount">Your files</span><span id="countLabel"></span></div>
+        <div class="items-grid" id="itemsGrid"></div>
+        <div class="empty-state hidden" id="emptyState">
+          <div class="empty-illustration"><div class="empty-cloud">☁</div><span class="empty-spark spark-one">✦</span><span class="empty-spark spark-two">✦</span></div>
+          <h2 id="emptyTitle">Nothing here yet</h2><p id="emptyText">Upload a file or create a folder to get started.</p>
+          <button class="primary-button" id="emptyUpload">Upload your first file</button>
+        </div>
+        <div class="loading-state hidden" id="loadingState"><span class="spinner"></span> Loading your drive…</div>
+        <section class="stats-strip" id="statsStrip">
+          <div><span class="stats-icon">▤</span><span><strong id="statFiles">—</strong><small>Files</small></span></div>
+          <div><span class="stats-icon folder-stat">▰</span><span><strong id="statFolders">—</strong><small>Folders</small></span></div>
+          <div><span class="stats-icon storage-stat">◉</span><span><strong id="statUsed">—</strong><small>On this computer</small></span></div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <div class="context-menu hidden" id="contextMenu"></div>
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="dialog-head"><h2 id="modalTitle"></h2><button class="quiet-button" id="modalClose" aria-label="Close dialog">×</button></div>
+      <div class="dialog-body" id="modalBody"></div>
+      <div class="dialog-actions" id="modalActions"></div>
+    </section>
+  </div>
+</body>
+</html>
